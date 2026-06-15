@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "concurrently": "^10.0.3",
+    "react-router-dom": "^7.17.0"
+  },
+  "name": "mongo",
+  "version": "1.0.0",
+  "scripts": {
+    "backend": "cd url-shortener/backend && npm run dev",
+    "frontend": "cd url-shortener/frontend && npm run dev",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  }
+}
