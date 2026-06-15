@@ -12,7 +12,7 @@ function Register() {
     e.preventDefault();
 
     if (!name || !email || !password) {
-      alert("All fields required");
+      alert("All fields are required");
       return;
     }
 
@@ -26,15 +26,21 @@ function Register() {
       alert("Registration Successful");
       window.location.href = "/";
     } catch (err) {
-      console.log(err);
-      alert(err.response?.data?.message || "Registration Failed");
+      console.log("REGISTER ERROR:", err);
+      console.log("RESPONSE:", err.response);
+
+      alert(
+        err.response?.data?.message ||
+        err.message ||
+        "Registration Failed"
+      );
     }
   };
 
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <div className="logo">✨</div>
+        <div className="logo">🚀</div>
 
         <h1>Create Account</h1>
         <p>Join URL Shortener today</p>
@@ -46,6 +52,7 @@ function Register() {
               placeholder="Full Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              required
             />
           </div>
 
@@ -55,6 +62,7 @@ function Register() {
               placeholder="Email Address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -64,6 +72,7 @@ function Register() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 

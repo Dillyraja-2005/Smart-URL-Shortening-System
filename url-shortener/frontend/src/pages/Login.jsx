@@ -19,7 +19,14 @@ function Login() {
       localStorage.setItem("token", res.data.token);
       window.location.href = "/dashboard";
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+      console.log("LOGIN ERROR:", err);
+      console.log("RESPONSE:", err.response);
+
+      alert(
+        err.response?.data?.message ||
+        err.message ||
+        "Login Failed"
+      );
     }
   };
 
@@ -36,7 +43,9 @@ function Login() {
             <input
               type="email"
               placeholder="Email Address"
+              value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -44,7 +53,9 @@ function Login() {
             <input
               type="password"
               placeholder="Password"
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
@@ -54,8 +65,7 @@ function Login() {
         </form>
 
         <div className="auth-link">
-          Don't have an account?{" "}
-          <Link to="/register">Register</Link>
+          Don't have an account? <Link to="/register">Register</Link>
         </div>
       </div>
     </div>
